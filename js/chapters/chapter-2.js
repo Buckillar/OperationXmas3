@@ -6,7 +6,7 @@ window.OperationXmas.chapters.push({
         {
             page: 1,
             title: "The long wait",
-            text: "The encrypted data started decrypting, progress was slow but the trip back to port was going to take a while, so you crack open a Minty Iced Cocoa and relax.",
+            text: "The encrypted data began decrypting; progress was slow but the trip back to port was going to take a while, so you crack open a Minty Iced Cocoa and relax.",
             image: "image/story/c2p1.jpeg",
             alt: "Gift Team 5 waits as the data decrypts on the laptop."
             
@@ -14,14 +14,14 @@ window.OperationXmas.chapters.push({
         {
             page: 2,
             title: "Coal sack",
-            text: "Decryption was coordinates to London and a single phrase: Coal sack. Gift Team 5 need to get to London and quickly. It looks like co-ordinates are to an office. Not knowing what to expect you turn up at the London office. Its swarming with Penguins! You are going to have to wait until dusk.",
+            text: "Decryption revealed coordinates to London and a single phrase: Coal sack. Gift Team 5 need to get to London and quickly. It looks like the coordinates point to an office. Not knowing what to expect, you turn up at the London office. It's swarming with Penguins! You are going to have to wait until dusk.",
             image: "image/story/c2p2.jpeg",
             alt: "Gift Team 5 arrives at the London office."
         },
         {
             page: 3,
             title: "The London office",
-            text: "Dusk arrives, Penguins have left for the evening, you can still see guards and there are cameras to avoid but you must see what is happening in this building and what is so important about the phrase Coal Sack!",
+            text: "Dusk arrives, and the Penguins have left for the evening. You can still see guards, and there are cameras to avoid, but you must see what is happening in this building and what is so important about the phrase “Coal Sack”!",
             image: "image/story/c2p3.jpeg",
             alt: "Gift Team 5 prepares to infiltrate the London office."
         }

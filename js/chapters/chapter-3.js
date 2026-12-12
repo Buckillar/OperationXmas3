@@ -13,7 +13,7 @@ window.OperationXmas.chapters.push({
         {
             page: 2,
             title: "The London safehouse",
-            text: "The London safehouse was impeccable, filled with Cocoa dispensers and all the candy canes a hungry Gift Team could eat. Pouring over the photos of the files there doesn't seem to be anything obvious.",
+            text: "The London safehouse was impeccable, filled with Cocoa dispensers and all the candy canes a hungry Gift Team could eat. Poring over the photos of the files there doesn't seem to be anything obvious.",
             image: "image/story/c3p2.jpeg",
             alt: "Gift Team 5 at the London safehouse."
         
@@ -21,14 +21,14 @@ window.OperationXmas.chapters.push({
         {
             page: 3,
             title: "One last try",
-            text: "Claus AI is no help either, this is a predicament. Have you been led on wild goose chase? It makes no sense. One last try... The first photo was some HR complaints filed by a Penguin who loved the rules too much and seemed to make all the other Penguins lives a misery.",
+            text: "Claus AI is no help either. This is a predicament. Have you been led on a wild-goose chase? It makes no sense. One last try... The first photo was some HR complaints filed by a Penguin who loved the rules too much and seemed to make all the other Penguins' lives a misery.",
             image: "image/story/c3p3.jpeg",
             alt: "Gift Team 5 reviewing the first photo."
         },
         {
             page: 4,
             title: "The back of the map",
-            text: "The 3rd file was empty except a map of the London underground, 4th file showed more HR complaints.. in the background of the photo you could see where you flicked over the map in your haste to photo all the files, there was some handwriting on the back of it!",
+            text: "The 3rd file was empty except a map of the London underground, 4th file showed more HR complaints. In the background of the photo you could see where you flicked over the map in your haste to photograph all the files, there was some handwriting on the back of it!",
             image: "image/story/c3p4.jpeg",
             alt: "The back of the map with handwriting."
         },

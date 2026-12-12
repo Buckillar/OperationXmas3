@@ -55,6 +55,17 @@
     }
 
     new MutationObserver(() => {
-        if (storyView.hidden && !music.paused) music.pause();
+        if (storyView.hidden) {
+            if (!music.paused) music.pause();
+            return;
+        }
+
+        try {
+            if (window.sessionStorage.getItem(musicPreferenceKey) === "on" && music.paused) {
+                playMusic(false);
+            }
+        } catch (error) {
+            console.warn("Music preference could not be read.", error);
+        }
     }).observe(storyView, { attributes: true, attributeFilter: ["hidden"] });
 })();
