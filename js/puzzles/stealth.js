@@ -275,6 +275,62 @@
             let staticLayer = null;
             let animationFrame = null;
             let lastTime = 0;
+            let soundButton = null;
+            let audio = null;
+            let soundEnabled = true;
+            let detectionCueActive = false;
+
+            function soundUnavailable(error) {
+                console.warn("Stealth game sound is unavailable.", error);
+                soundEnabled = false;
+                if (soundButton) {
+                    soundButton.disabled = true;
+                    soundButton.textContent = "SOUND UNAVAILABLE";
+                    soundButton.setAttribute("aria-pressed", "false");
+                }
+            }
+
+            function playSound(type) {
+                if (!soundEnabled) return;
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) {
+                    soundUnavailable(new Error("Web Audio is not supported by this browser."));
+                    return;
+                }
+                try {
+                    if (!audio) audio = new AudioContext();
+                    if (audio.state === "suspended") audio.resume().catch(soundUnavailable);
+                    const settings = {
+                        start: { type: "sine", start: 330, end: 440, volume: 0.045, duration: 0.16 },
+                        alert: { type: "sine", start: 520, end: 650, volume: 0.035, duration: 0.18 },
+                        alarm: { type: "square", start: 190, end: 120, volume: 0.04, duration: 0.35 },
+                        cleared: { type: "sine", start: 520, end: 780, volume: 0.07, duration: 0.28 },
+                        keypad: { type: "sine", start: 380, end: 480, volume: 0.03, duration: 0.12 },
+                        denied: { type: "square", start: 150, end: 105, volume: 0.025, duration: 0.24 },
+                        success: { type: "sine", start: 660, end: 880, volume: 0.08, duration: 0.32 },
+                        complete: { type: "sine", start: 523, end: 1047, volume: 0.09, duration: 0.48 }
+                    }[type];
+                    const oscillator = audio.createOscillator();
+                    const gain = audio.createGain();
+                    const now = audio.currentTime;
+                    oscillator.type = settings.type;
+                    oscillator.frequency.setValueAtTime(settings.start, now);
+                    oscillator.frequency.exponentialRampToValueAtTime(settings.end, now + settings.duration);
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(settings.volume, now + 0.01);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + settings.duration);
+                    oscillator.connect(gain);
+                    gain.connect(audio.destination);
+                    oscillator.addEventListener("ended", () => {
+                        oscillator.disconnect();
+                        gain.disconnect();
+                    }, { once: true });
+                    oscillator.start(now);
+                    oscillator.stop(now + settings.duration);
+                } catch (error) {
+                    soundUnavailable(error);
+                }
+            }
 
             const overlays = {
                 briefing: () => ({
@@ -309,6 +365,7 @@
                 alertLevel = 0;
                 safeLocked = false;
                 pressed.clear();
+                detectionCueActive = false;
                 if (ui) prepareCanvas();
             }
 
@@ -360,20 +417,25 @@
             function raiseAlarm() {
                 alarms += 1;
                 alertLevel = 1;
+                playSound("alarm");
                 setState("caught");
                 say("Spotted! The alarm sent Gift Team 5 back to the ground floor.", true);
             }
 
             function continueFromOverlay() {
+                const previousState = state;
                 if (state === "caught") {
                     loadLevel(0);
                 } else if (state === "cleared") {
                     loadLevel(levelIndex + 1);
                 } else if (state === "cracked") {
+                    playSound("complete");
                     setState("complete");
                     onComplete();
                     return;
                 }
+                if (previousState === "briefing") playSound("start");
+                else if (previousState === "cleared") playSound("cleared");
                 say(`${level.definition.name}: find the way ${level.safe ? "to the safe" : "to the stairs"}.`);
                 setState("playing");
             }
@@ -386,11 +448,13 @@
                 event.preventDefault();
                 if (normalise(ui.codeInput.value) === normalise(puzzle.code)) {
                     say("Access granted. The safe is open!");
+                    playSound("success");
                     setState("cracked");
                     return;
                 }
                 ui.keypadStatus.textContent = "ACCESS DENIED";
                 ui.codeInput.select();
+                playSound("denied");
             }
 
             function stepAwayFromSafe() {
@@ -490,6 +554,12 @@
                 alertLevel = seen
                     ? alertLevel + dt / SECONDS_TO_SPOT
                     : Math.max(0, alertLevel - dt / SECONDS_TO_FORGET);
+                if (seen && !detectionCueActive) {
+                    detectionCueActive = true;
+                    playSound("alert");
+                } else if (!seen) {
+                    detectionCueActive = false;
+                }
                 if (alertLevel >= 1) {
                     raiseAlarm();
                     return;
@@ -502,6 +572,7 @@
                     const toSafe = distance(player, level.safe);
                     if (toSafe > SAFE_REACH + 0.4) safeLocked = false;
                     if (toSafe < SAFE_REACH && !safeLocked) {
+                        playSound("keypad");
                         setState("keypad");
                         say("You reached the safe. Enter the passphrase.");
                     }
@@ -620,6 +691,7 @@
                                 <span>FLOOR <strong id="stealth-floor"></strong></span>
                                 <span id="stealth-level-name"></span>
                                 <span>ALARMS <strong id="stealth-alarms"></strong></span>
+                                <button class="stealth-sound" type="button" aria-pressed="true">SOUND ON</button>
                                 <span class="stealth-detection">DETECTION
                                     <span class="stealth-meter" id="stealth-meter" role="meter" aria-label="Detection" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
                                 </span>
@@ -669,8 +741,16 @@
                         listeners: new AbortController()
                     };
                     ui.context = ui.canvas.getContext("2d");
-
                     const { signal } = ui.listeners;
+                    soundButton = container.querySelector(".stealth-sound");
+                    soundButton.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
+                    soundButton.setAttribute("aria-pressed", String(soundEnabled));
+                    soundButton.addEventListener("click", () => {
+                        soundEnabled = !soundEnabled;
+                        soundButton.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
+                        soundButton.setAttribute("aria-pressed", String(soundEnabled));
+                    }, { signal });
+
                     const touchPad = container.querySelector(".stealth-touch");
                     ui.root.addEventListener("keydown", onKeyDown, { signal });
                     ui.root.addEventListener("keyup", onKeyUp, { signal });
@@ -701,6 +781,10 @@
                     ui.listeners.abort();
                     pressed.clear();
                     if (state === "playing") state = "paused";
+                    if (audio) {
+                        audio.close().catch((error) => console.warn("Could not close stealth game audio.", error));
+                        audio = null;
+                    }
                     ui = null;
                 }
             };
