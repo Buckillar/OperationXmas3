@@ -45,6 +45,7 @@
             let soundButton;
             let audio;
             let soundEnabled = true;
+            let puzzleMusic;
 
             function toggleSound() {
                 soundEnabled = !soundEnabled;
@@ -230,6 +231,7 @@
                                         <div class="word-search-heading-actions">
                                             <span id="word-search-count"></span>
                                             <button class="word-search-sound" type="button" aria-pressed="true">SOUND ON</button>
+                                            <button class="puzzle-music" type="button" aria-pressed="false">MUSIC OFF</button>
                                         </div>
                                     </div>
                                     <p class="word-search-help" id="word-search-help"></p>
@@ -248,6 +250,7 @@
                     container.querySelector("#word-search-help").textContent = `Find ${puzzle.words.length} festive words. Each word is revealed in the side panel only after you find it. Click the first and last letter of a word, in either order. Look across, down and diagonally, including backwards. Keyboard: use arrow keys to move, Enter or Space to select, and Escape to cancel.`;
                     grid = container.querySelector("#word-search-grid");
                     soundButton = container.querySelector(".word-search-sound");
+                    puzzleMusic = window.OperationXmas.puzzleMusic.mount(container.querySelector(".puzzle-music"));
                     soundButton.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
                     soundButton.setAttribute("aria-pressed", String(soundEnabled));
                     soundButton.addEventListener("click", toggleSound);
@@ -256,6 +259,7 @@
                     grid.addEventListener("keydown", moveFocus);
                 },
                 unmount() {
+                    puzzleMusic?.unmount();
                     resetSelection();
                     grid.removeEventListener("click", selectCell);
                     grid.removeEventListener("keydown", moveFocus);
