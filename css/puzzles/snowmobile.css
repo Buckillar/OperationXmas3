@@ -1,0 +1,20 @@
+.snowmobile-game { max-width: 800px; margin: 26px auto 10px; }
+.snowmobile-hud { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 10px 14px; border: 1px solid #80bca250; background: #071b1e; color: #bce7d7; font: bold 12px/1.4 Consolas, monospace; }
+.snowmobile-hud strong { color: #f5d485; }
+.snowmobile-stage { position: relative; border: 2px solid #80bca250; background: #112a38; }
+.snowmobile-stage canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.snowmobile-stage canvas:focus-visible { outline: 3px solid #f5d485; outline-offset: -3px; }
+.snowmobile-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 16px; background: #06121ade; text-align: center; }
+.snowmobile-overlay[hidden] { display: none; }
+.snowmobile-overlay h3 { margin: 0; color: #f5d485; font: bold 24px/1.2 Consolas, monospace; }
+.snowmobile-overlay p { max-width: 42ch; margin: 0; color: #e0eee9; font-size: 14px; }
+.snowmobile-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
+.snowmobile-controls button { min-width: 58px; min-height: 48px; touch-action: none; }
+.snowmobile-help { color: var(--muted); font-size: 13px; line-height: 1.6; }
+@media (max-width: 600px) {
+    .snowmobile-hud { font-size: 10px; padding: 8px; }
+    .snowmobile-overlay { gap: 7px; padding: 8px; }
+    .snowmobile-overlay h3 { font-size: 17px; }
+    .snowmobile-overlay p { font-size: 12px; }
+    .snowmobile-overlay .button { min-height: 36px; padding: 6px 12px; }
+}

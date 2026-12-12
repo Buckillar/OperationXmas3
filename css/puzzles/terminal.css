@@ -1,0 +1,41 @@
+.security-monitor { margin: 28px 0; padding: 18px 18px 0; border: 2px solid #59605b; border-radius: 24px; background: linear-gradient(135deg, #414940, #252c28); box-shadow: 0 16px 35px #0005, inset 0 2px 3px #ffffff18; }
+.security-screen { position: relative; overflow: hidden; min-height: 430px; padding: 28px; border: 4px solid #141e17; border-radius: 28px / 18px; background: radial-gradient(ellipse at center, #10301a, #020b05); color: #a3ffad; font: 14px/1.7 Consolas, "Courier New", monospace; text-shadow: 0 0 5px #69e77c65; box-shadow: inset 0 0 35px #000b; overflow-wrap: anywhere; }
+.security-screen::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; background: repeating-linear-gradient(transparent 0 3px, #0002 3px 4px); }
+.terminal-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #76e58a70; font-size: 11px; letter-spacing: 1px; }
+.terminal-connection { color: #79b685; font-size: 10px; letter-spacing: 1px; }
+.terminal-part { margin: 24px 0 4px; color: #79b685; }
+.security-screen h3 { margin: 0 0 16px; color: #b6ffc0; font: bold 22px/1.4 Consolas, "Courier New", monospace; text-transform: uppercase; }
+#terminal-words { display: grid; gap: 4px; padding: 0 0 0 18px; margin: 20px 0; list-style: none; border-left: 2px solid #76e58a70; letter-spacing: 3px; font-size: 17px; }
+.security-screen label { display: block; margin-top: 20px; font-size: 11px; letter-spacing: 1px; }
+.terminal-answer-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.terminal-answer-row > span { font-size: 22px; }
+.terminal-answer-row input { flex: 1; min-width: 0; width: 100%; min-height: 48px; padding: 10px; border: 1px solid #76e58a80; border-radius: 0; background: #020b05; color: #bcffc6; caret-color: #bcffc6; font: 18px Consolas, "Courier New", monospace; text-transform: uppercase; }
+.terminal-answer-row button { min-height: 48px; padding: 10px 15px; border: 1px solid #a3ffad; background: #a3ffad; color: #08250f; font: bold 12px Consolas, "Courier New", monospace; cursor: pointer; }
+.terminal-answer-row button:hover:not(:disabled) { background: #d3ffd9; }
+.security-screen :focus-visible { outline: 2px solid #cbffd1; outline-offset: 3px; }
+.terminal-answer-row :disabled { opacity: .55; cursor: default; }
+.terminal-status { min-height: 3.4em; margin: 20px 0 0; font-size: 12px; }
+.security-screen.is-error { border-color: #e68777; animation: terminal-reject .4s ease-in-out; }
+.security-screen.is-error .terminal-status { color: #ffb4a1; text-shadow: none; }
+.security-screen input[aria-invalid="true"] { border-color: #ffb4a1; }
+.terminal-loading > div { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+.terminal-loading progress { flex: 1; min-width: 0; width: 100%; height: 14px; border: 1px solid #a3ffad; background: #031108; accent-color: #a3ffad; }
+.terminal-loading progress::-webkit-progress-bar { background: #031108; }
+.terminal-loading progress::-webkit-progress-value { background: #a3ffad; }
+.terminal-loading progress::-moz-progress-bar { background: #a3ffad; }
+.terminal-loading span { min-width: 4ch; font-size: 12px; text-align: right; }
+.terminal-waiting { padding: 18px; margin-top: 32px; border: 1px dashed #76e58a70; }
+.terminal-bezel { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 12px; color: #b0bab0; font: 9px Consolas, monospace; letter-spacing: 2px; }
+.terminal-power { width: 7px; height: 7px; border-radius: 50%; background: #a3ffad; box-shadow: 0 0 8px #76e58a; }
+.security-monitor [hidden] { display: none; }
+@keyframes terminal-reject { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@media (max-width: 700px) {
+    .security-monitor { padding: 8px 8px 0; border-radius: 16px; }
+    .security-screen { padding: 18px 14px; border-radius: 18px; font-size: 13px; }
+    .terminal-answer-row { flex-wrap: wrap; }
+    .terminal-answer-row input { width: calc(100% - 30px); flex-basis: calc(100% - 30px); }
+    .terminal-answer-row button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .security-screen.is-error { animation: none; }
+}

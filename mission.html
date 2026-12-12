@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c1c20">
+    <meta name="description" content="Play the new Operation Xmas 3 adventure.">
+    <title>Chapter 1 | Operation Xmas 3</title>
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/puzzles/answer.css">
+    <link rel="stylesheet" href="css/puzzles/word-search.css">
+    <link rel="stylesheet" href="css/puzzles/stealth.css">
+    <link rel="stylesheet" href="css/puzzles/crossword.css">
+    <link rel="stylesheet" href="css/puzzles/terminal.css">
+    <link rel="stylesheet" href="css/puzzles/word-scramble.css">
+    <link rel="stylesheet" href="css/puzzles/snowmobile.css">
+    <link rel="stylesheet" href="css/puzzles/bomb-disarm.css">
+    <script src="js/adventure-registry.js" defer></script>
+    <script src="js/chapters/chapter-1.js" defer></script>
+    <script src="js/chapters/chapter-2.js" defer></script>
+    <script src="js/chapters/chapter-3.js" defer></script>
+    <script src="js/chapters/chapter-4.js" defer></script>
+    <script src="js/chapters/chapter-5.js" defer></script>
+    <script src="js/chapters/chapter-6.js" defer></script>
+    <script src="js/chapters/chapter-7.js" defer></script>
+    <script src="js/chapters/chapter-8.js" defer></script>
+    <script src="js/puzzles/answer.js" defer></script>
+    <script src="js/puzzles/word-search.js" defer></script>
+    <script src="js/puzzles/stealth.js" defer></script>
+    <script src="js/puzzles/crossword.js" defer></script>
+    <script src="js/puzzles/terminal.js" defer></script>
+    <script src="js/puzzles/word-scramble.js" defer></script>
+    <script src="js/puzzles/snowmobile.js" defer></script>
+    <script src="js/puzzles/bomb-disarm.js" defer></script>
+    <script src="js/adventure.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Operation Xmas 3 home"><span class="brand-mark" aria-hidden="true">O<span>X</span></span><span>OPERATION XMAS <b>03</b></span></a>
+        <nav aria-label="Main navigation"><a href="index.html">Headquarters</a><a href="catchup.html">The story so far <span aria-hidden="true">&#8599;</span></a></nav>
+        <span class="connection"><i aria-hidden="true"></i> NORTH POLE UPLINK</span>
+    </header>
+
+    <main id="main" class="recap-main">
+        <div class="recap-heading">
+            <p class="eyebrow">GIFT TEAM 5 / NEW ADVENTURE</p>
+            <h1>Operation Xmas 3:<br><span id="adventure-title">Chapter One</span></h1>
+        </div>
+        <noscript><p class="notice">Enable JavaScript to read the interactive Chapter 1 story.</p></noscript>
+        <p class="notice" id="save-notice" role="status" hidden></p>
+        <div id="adventure-player" hidden>
+            <section class="chapter-select notice" id="chapter-select-panel" aria-labelledby="chapter-select-title" hidden>
+                <strong id="chapter-select-title">CHAPTER TEST MODE</strong>
+                <p>Jump to any chapter or game. Test progress is temporary and your normal save is unchanged.</p>
+                <div class="chapter-select-controls">
+                    <label for="chapter-select">Chapter</label>
+                    <select id="chapter-select"></select>
+                    <button class="button button-secondary" id="test-story" type="button">Open story</button>
+                    <button class="button button-secondary" id="test-puzzle" type="button">Open game</button>
+                    <a class="text-link" href="mission.html">Exit test mode</a>
+                </div>
+            </section>
+            <section id="story-view" aria-labelledby="story-title">
+                <div class="story-viewer">
+                    <div class="story-picture adventure-picture">
+                        <img id="scene-artwork" alt="" width="1024" height="1024" hidden>
+                        <div class="adventure-placeholder" id="adventure-image" role="img" aria-label="">
+                            <span class="placeholder-stamp">ARTWORK PLACEHOLDER</span>
+                            <span class="placeholder-title">OPERATION<br>XMAS 3</span>
+                            <span class="placeholder-coordinate">NORTH POLE / CLASSIFIED</span>
+                        </div>
+                        <span class="image-label" id="image-label">CHAPTER 01 / VISUAL PLACEHOLDER</span>
+                    </div>
+                    <div class="story-copy">
+                        <p class="eyebrow" id="story-chapter">CHAPTER 01 / OPERATION XMAS 3</p>
+                        <div id="story-announcement" aria-live="polite" aria-atomic="true">
+                            <p class="scene-count" id="scene-count"></p>
+                            <h2 id="story-title"></h2>
+                            <p class="story-text" id="story-text"></p>
+                        </div>
+                        <div class="story-controls">
+                            <button class="button button-secondary" id="previous" type="button"><span aria-hidden="true">&#8592;</span> Previous</button>
+                            <button class="button button-primary" id="next" type="button"><span id="next-label">Next scene</span><span id="next-arrow" aria-hidden="true">&#8594;</span></button>
+                        </div>
+                        <div class="story-progress">
+                            <progress id="story-progress" value="1" max="1" aria-label="Chapter progress"></progress>
+                            <span id="overall-count"></span>
+                        </div>
+                        <p class="small-note">Some story artwork is still awaiting its mission briefing.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="chapter-puzzle" id="puzzle-view" hidden aria-labelledby="puzzle-title">
+                <p class="eyebrow" id="puzzle-chapter">CHAPTER 01 / END-OF-CHAPTER GATE</p>
+                <h2 id="puzzle-title">Chapter 1 puzzle</h2>
+                <p id="puzzle-prompt"></p>
+                <p class="notice" id="puzzle-placeholder"><strong>Next challenge coming soon</strong><br>This part of the mission is not ready yet.</p>
+                <div id="puzzle-content"></div>
+                <p class="puzzle-feedback" id="puzzle-feedback" role="status" aria-live="polite"></p>
+                <div class="story-controls">
+                    <button class="button button-secondary" id="back-to-scenes" type="button"><span aria-hidden="true">&#8592;</span> Back to scenes</button>
+                    <button class="button button-primary" id="continue-chapter" type="button" hidden><span id="continue-label">Continue to next chapter</span><span id="continue-arrow" aria-hidden="true">&#8594;</span></button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer"><span>OPERATION XMAS 3 <span class="footer-divider">/</span> <span id="chapter-footer">CHAPTER ONE</span></span><span>The next chapter starts here.</span></footer>
+</body>
+</html>

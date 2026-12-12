@@ -1,0 +1,42 @@
+.stealth-game { margin: 26px auto 10px; }
+.stealth-hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 10px 14px; border: 1px solid #80bca230; border-bottom: 0; background: #071b1e; color: #91c8b3; font: 11px/1.4 Consolas, monospace; letter-spacing: 1px; }
+.stealth-hud strong { color: var(--cream); }
+#stealth-level-name { color: var(--gold); }
+.stealth-detection { display: inline-flex; align-items: center; gap: 8px; }
+.stealth-meter { display: inline-block; width: 120px; height: 8px; overflow: hidden; border-radius: 4px; background: #ffffff14; }
+.stealth-meter span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--gold), var(--red)); }
+.stealth-stage { position: relative; border: 1px solid #80bca230; background: #05100f; }
+.stealth-stage canvas { display: block; width: 100%; height: auto; }
+.stealth-stage canvas:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.stealth-overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; background: #061012db; text-align: center; }
+.stealth-overlay[hidden] { display: none; }
+.stealth-overlay h3 { margin: 0; color: var(--cream); font: 30px Georgia, serif; }
+.stealth-overlay p { max-width: 48ch; margin: 0; color: #c0cdca; font-size: 14px; line-height: 1.6; }
+.stealth-overlay.is-alarm { background: #2a0a0ce0; }
+.stealth-overlay.is-alarm h3 { color: #f27b7f; }
+.stealth-keypad label { color: var(--cream); font-size: 15px; }
+.stealth-keypad-brand { color: var(--gold) !important; font: 11px Consolas, monospace !important; letter-spacing: 3px; }
+.stealth-keypad input { width: min(320px, 70vw); padding: 12px 14px; border: 1px solid #80bca260; background: #020a0b; color: #9ff5c9; font: 22px Consolas, monospace; letter-spacing: 4px; text-align: center; text-transform: uppercase; }
+.stealth-keypad input:focus { outline: 2px solid var(--gold); }
+.stealth-keypad-status { min-height: 1.6em; color: #f27b7f !important; font: 13px Consolas, monospace !important; letter-spacing: 3px; }
+.stealth-keypad-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.stealth-touch { display: none; }
+.stealth-help { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+@media (hover: none) and (pointer: coarse) {
+    .stealth-touch { display: grid; grid-template-columns: repeat(3, 60px); grid-template-areas: ". up ." "left down right"; justify-content: center; gap: 8px; margin-top: 14px; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .stealth-touch button { height: 60px; border: 1px solid #80bca250; border-radius: 10px; background: #0b2427; color: var(--cream); font-size: 20px; }
+    .stealth-touch button:active { background: #285d49; }
+    .stealth-touch [data-direction="ArrowUp"] { grid-area: up; }
+    .stealth-touch [data-direction="ArrowLeft"] { grid-area: left; }
+    .stealth-touch [data-direction="ArrowDown"] { grid-area: down; }
+    .stealth-touch [data-direction="ArrowRight"] { grid-area: right; }
+}
+@media (max-width: 700px) {
+    .stealth-hud { font-size: 9px; padding: 8px; }
+    .stealth-meter { width: 70px; }
+    .stealth-overlay { gap: 8px; padding: 12px; }
+    .stealth-overlay h3 { font-size: 20px; }
+    .stealth-overlay p { font-size: 12px; }
+    .stealth-keypad input { font-size: 16px; padding: 8px; }
+    .stealth-overlay .button { min-height: 40px; padding: 8px 14px; }
+}

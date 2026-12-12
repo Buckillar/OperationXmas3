@@ -1,0 +1,7 @@
+.puzzle-answer-row { display: flex; align-items: end; gap: 12px; }
+.puzzle-answer-row input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 13px; border: 1px solid #ffffff30; background: #081619; color: var(--cream); font: inherit; }
+.puzzle-answer-row input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+#puzzle-form label { display: block; margin: 18px 0 8px; color: var(--muted); font-size: 12px; }
+@media (max-width: 1050px) {
+    .puzzle-answer-row { align-items: stretch; flex-direction: column; }
+}
