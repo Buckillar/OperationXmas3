@@ -45,6 +45,7 @@
             let mapHint;
             let stationForm;
             let directionButton;
+            let puzzleMusic;
 
             function say(message, error = false) {
                 feedback.textContent = message;
@@ -154,6 +155,7 @@
                             <div class="crossword-switch" role="group" aria-label="View evidence">
                                 <button type="button" class="button button-secondary" data-view="website" aria-controls="crossword-website">Laptop website</button>
                                 <button type="button" class="button button-secondary" data-view="map" aria-controls="crossword-map">Underground map</button>
+                                <button type="button" class="puzzle-music" aria-pressed="false">MUSIC OFF</button>
                             </div>
                             <section id="crossword-website" class="crossword-laptop" aria-label="Laptop crossword website">
                                 <div class="crossword-browser"><span aria-hidden="true">&#9679; &#9679; &#9679;</span> northpole.local / christmas-crossword</div>
@@ -205,6 +207,7 @@
                             </form>
                         </div>`;
                     root = container.firstElementChild;
+                    puzzleMusic = window.OperationXmas.puzzleMusic.mount(root.querySelector(".puzzle-music"));
                     listeners = new AbortController();
                     const { signal } = listeners;
                     hint = root.querySelector("#crossword-hint");
@@ -315,6 +318,7 @@
                     if (solved && !isCompleted()) say("Crossword complete! Use the hidden message and map to find your destination.");
                 },
                 unmount() {
+                    puzzleMusic?.unmount();
                     listeners.abort();
                 }
             };
