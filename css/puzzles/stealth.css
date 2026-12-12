@@ -2,6 +2,9 @@
 .stealth-hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 10px 14px; border: 1px solid #80bca230; border-bottom: 0; background: #071b1e; color: #91c8b3; font: 11px/1.4 Consolas, monospace; letter-spacing: 1px; }
 .stealth-hud strong { color: var(--cream); }
 #stealth-level-name { color: var(--gold); }
+.stealth-sound { padding: 4px 7px; border: 1px solid #80bca2; border-radius: 3px; background: transparent; color: #91c8b3; font: 9px Consolas, monospace; cursor: pointer; }
+.stealth-sound:hover:not(:disabled) { background: #91c8b31c; }
+.stealth-sound:disabled { cursor: default; opacity: .7; }
 .stealth-detection { display: inline-flex; align-items: center; gap: 8px; }
 .stealth-meter { display: inline-block; width: 120px; height: 8px; overflow: hidden; border-radius: 4px; background: #ffffff14; }
 .stealth-meter span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--gold), var(--red)); }

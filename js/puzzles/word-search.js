@@ -42,6 +42,61 @@
             let grid;
             let selectedLetter = null;
             let selectionTimer = null;
+            let soundButton;
+            let audio;
+            let soundEnabled = true;
+
+            function toggleSound() {
+                soundEnabled = !soundEnabled;
+                soundButton.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
+                soundButton.setAttribute("aria-pressed", String(soundEnabled));
+            }
+
+            function soundUnavailable(error) {
+                console.warn("Word search sound is unavailable.", error);
+                soundEnabled = false;
+                soundButton.disabled = true;
+                soundButton.textContent = "SOUND UNAVAILABLE";
+                soundButton.setAttribute("aria-pressed", "false");
+            }
+
+            function playSound(type) {
+                if (!soundEnabled) return;
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) {
+                    soundUnavailable(new Error("Web Audio is not supported by this browser."));
+                    return;
+                }
+                try {
+                    if (!audio) audio = new AudioContext();
+                    if (audio.state === "suspended") audio.resume().catch(soundUnavailable);
+                    const oscillator = audio.createOscillator();
+                    const gain = audio.createGain();
+                    const now = audio.currentTime;
+                    const settings = {
+                        select: { type: "sine", start: 440, end: 520, volume: 0.045, duration: 0.08 },
+                        found: { type: "sine", start: 660, end: 880, volume: 0.08, duration: 0.22 },
+                        error: { type: "square", start: 180, end: 130, volume: 0.025, duration: 0.18 },
+                        complete: { type: "sine", start: 523, end: 1047, volume: 0.09, duration: 0.45 }
+                    }[type];
+                    oscillator.type = settings.type;
+                    oscillator.frequency.setValueAtTime(settings.start, now);
+                    oscillator.frequency.exponentialRampToValueAtTime(settings.end, now + settings.duration);
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(settings.volume, now + 0.01);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + settings.duration);
+                    oscillator.connect(gain);
+                    gain.connect(audio.destination);
+                    oscillator.addEventListener("ended", () => {
+                        oscillator.disconnect();
+                        gain.disconnect();
+                    }, { once: true });
+                    oscillator.start(now);
+                    oscillator.stop(now + settings.duration);
+                } catch (error) {
+                    soundUnavailable(error);
+                }
+            }
 
             function resetSelection() {
                 window.clearTimeout(selectionTimer);
@@ -102,6 +157,7 @@
                     cell.classList.add("is-selected");
                     cell.setAttribute("aria-pressed", "true");
                     feedback.textContent = `Starting at ${cell.textContent}. Now select the last letter.`;
+                    playSound("select");
                     return;
                 }
 
@@ -114,6 +170,7 @@
                     }
                     found.set(word, path);
                     if (found.size === puzzle.words.length) {
+                        playSound("complete");
                         onComplete();
                         feedback.tabIndex = -1;
                         feedback.focus();
@@ -121,6 +178,7 @@
                         render();
                         focusCell(index);
                         feedback.textContent = `${word} found! ${found.size} of ${puzzle.words.length} words decrypted.`;
+                        playSound("found");
                         onProgress();
                     }
                     return;
@@ -130,6 +188,7 @@
                 wrongCells.forEach((position) => grid.children[position].classList.add("is-error"));
                 feedback.classList.add("is-error");
                 feedback.textContent = `That selection is not one of the ${puzzle.words.length} festive words. Try again.`;
+                playSound("error");
                 selectionTimer = window.setTimeout(resetSelection, 700);
             }
 
@@ -168,7 +227,10 @@
                                     <div class="laptop-toolbar"><span>GT5 / AIR-GAPPED TERMINAL</span><span>DATA DRIVE CONNECTED</span></div>
                                     <div class="word-search-heading">
                                         <h3>Festive decryption</h3>
-                                        <span id="word-search-count"></span>
+                                        <div class="word-search-heading-actions">
+                                            <span id="word-search-count"></span>
+                                            <button class="word-search-sound" type="button" aria-pressed="true">SOUND ON</button>
+                                        </div>
                                     </div>
                                     <p class="word-search-help" id="word-search-help"></p>
                                     <div class="word-search-layout">
@@ -185,6 +247,10 @@
                         </div>`;
                     container.querySelector("#word-search-help").textContent = `Find ${puzzle.words.length} festive words. Each word is revealed in the side panel only after you find it. Click the first and last letter of a word, in either order. Look across, down and diagonally, including backwards. Keyboard: use arrow keys to move, Enter or Space to select, and Escape to cancel.`;
                     grid = container.querySelector("#word-search-grid");
+                    soundButton = container.querySelector(".word-search-sound");
+                    soundButton.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
+                    soundButton.setAttribute("aria-pressed", String(soundEnabled));
+                    soundButton.addEventListener("click", toggleSound);
                     render();
                     grid.addEventListener("click", selectCell);
                     grid.addEventListener("keydown", moveFocus);
@@ -193,6 +259,11 @@
                     resetSelection();
                     grid.removeEventListener("click", selectCell);
                     grid.removeEventListener("keydown", moveFocus);
+                    soundButton.removeEventListener("click", toggleSound);
+                    if (audio) {
+                        audio.close().catch((error) => console.warn("Could not close word search audio.", error));
+                        audio = null;
+                    }
                 }
             };
         }

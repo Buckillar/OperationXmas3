@@ -5,7 +5,11 @@
 .laptop-toolbar { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #80bca230; color: #91c8b3; font: 9px/1.5 Consolas, monospace; letter-spacing: 1px; }
 .word-search-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .word-search-heading h3 { margin: 0; font: 24px Georgia, serif; }
-.word-search-heading > span { color: var(--gold); font: 12px Consolas, monospace; white-space: nowrap; }
+.word-search-heading-actions { display: flex; align-items: center; gap: 10px; }
+.word-search-heading-actions > span { color: var(--gold); font: 12px Consolas, monospace; white-space: nowrap; }
+.word-search-sound { padding: 5px 8px; border: 1px solid #80bca2; border-radius: 3px; background: transparent; color: #91c8b3; font: 10px Consolas, monospace; cursor: pointer; }
+.word-search-sound:hover:not(:disabled) { background: #91c8b31c; }
+.word-search-sound:disabled { cursor: default; opacity: .7; }
 .word-search-help { color: var(--muted); font-size: 12px; line-height: 1.7; }
 .word-search-layout { display: grid; grid-template-columns: minmax(0, 1fr) 145px; align-items: start; gap: 22px; margin-top: 20px; }
 .word-search-grid { display: grid; grid-template-columns: repeat(var(--grid-size), minmax(0, 1fr)); gap: 2px; padding: 6px; border: 1px solid #80bca230; background: #041215; user-select: none; }
@@ -30,7 +34,7 @@
     .laptop-screen { padding: 10px; }
     .laptop-toolbar { font-size: 7px; letter-spacing: 0; flex-wrap: wrap; }
     .word-search-heading h3 { font-size: 19px; }
-    .word-search-heading > span { font-size: 10px; }
+    .word-search-heading-actions > span { font-size: 10px; }
     .word-search-layout { grid-template-columns: 1fr; gap: 16px; }
     .word-search-grid { gap: 1px; padding: 3px; }
     .word-search-cell { font-size: clamp(11px, 3vw, 20px); }
