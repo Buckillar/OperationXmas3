@@ -5,14 +5,14 @@ window.OperationXmas.chapters.push({
         {
             page: 1,
             title: "A narrow escape",
-            text: "The snowmobile came sliding to a stop. You still have a little time, you have saved the North Pole, now to save yourself and any one nearby!",
+            text: "The snowmobile came sliding to a stop. You still have a little time; you have saved the North Pole, now to save yourself and anyone nearby!",
             image: "image/story/c7p1.jpeg",
             alt: "Gift Team 5 gathers at the snowy North Pole as Santa's sleigh flies overhead."
         },
         {
             page: 2,
             title: "Inside the bomb",
-            text: "You scramble around the back of the snowmobile, the bombs outer casing has loosened in the excitement of its travels! You remove the outer casing and look at the inside.",
+            text: "You scramble around the back of the snowmobile. The bomb's outer casing has loosened in the excitement of its travels! You remove the outer casing and look inside.",
             image: "image/story/c7p2.jpeg",
             alt: "Gift Team 5 gathers at the snowy North Pole as Santa's sleigh flies overhead."
         }

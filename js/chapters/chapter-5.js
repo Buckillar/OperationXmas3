@@ -13,42 +13,42 @@ window.OperationXmas.chapters.push({
         {
             page: 2,
             title: "An underground journey",
-            text: "The underground train was still going 2 hours in! Where would you pop out this time? The trains breaks apply, you are slowing down a lot. It's time to find out where you are hopefully, if you can get close enough to the surface you will comms will reconnect.",
+            text: "The underground train was still going two hours in! Where would you pop out this time? The train's brakes engage, you are slowing rapidly. It's time to find out where you are. Hopefully, if you can get close enough to the surface, your comms will reconnect.",
             image: "image/story/c5p2.jpeg",
             alt: "An underground journey."
         },
         {
             page: 3,
             title: "The icy cavern",
-            text: "The train fully stops and the doors hiss and grind open, looking both ways out the open doors there is no-one so you hop off the train. Fully prepared for a fight, but nothing but a giant icy cavern. Huge vents above blowing in cold air.",
+            text: "The train fully stops and the doors hiss and grind open. Looking out of both open doors, there is no one, so you hop off the train. Fully prepared for a fight, you find nothing but a giant icy cavern. Huge vents above blow in cold air.",
             image: "image/story/c5p3.jpeg",
             alt: "The icy cavern."
         },
         {
             page: 4,
             title: "The drilling site",
-            text: "You observe the sign to stairs up, and decide to take them, they twist up and round and look like an icy drilling site. Still deep underground, you hear the activity of mechanical drills and the unmistakable squark of Penguins!",
+            text: "You observe the sign pointing to stairs, and decide to take them. They twist upwards and around and look like an icy drilling site. Still deep underground, you hear the activity of mechanical drills and the unmistakable squawk of Penguins!",
             image: "image/story/c5p4.jpeg",
             alt: "The drilling site."
         },
         {
             page: 5,
             title: "The missing missiles",
-            text: "Your comms beeps back into action. Holly berries! You are right under where the missiles launched at North Pole were shot down. The Penguins have found a way to secretly recover a number of the unexploded missiles! This is not good. You radio through to the Jolly Man!",
+            text: "Your comms beep back into action. Holly berries! You are right under where the missiles launched at North Pole were shot down. The Penguins have found a way to secretly recover a number of the unexploded missiles! This is not good. You radio through to the Jolly Man!",
             image: "image/story/c5p5.jpeg",
             alt: "The missing missiles."
         },
         {
             page: 6,
             title: "Secret alert",
-            text: "Jolly man confirms he has put the Pole on Secret Alert, so as not to spook the penguins. Your job is now simple stop the threat and capture the penguins. There is what looks like a foreman's office lets snoop in there.",
+            text: "Jolly Man confirms he has put the Pole on Secret Alert, so as not to spook the penguins. Your job is now simple: stop the threat and capture the penguins. There is what looks like a foreman's office. Let's snoop in there.",
             image: "image/story/c5p6.jpeg",
             alt: "Secret alert."
         },
         {
             page: 7,
             title: "The foreman's laptop",
-            text: "The office has a military style laptop on it, time to brute force hack the laptop and see what is on it so you can make your next move.",
+            text: "The office has a military-style laptop on it. Time to brute-force the laptop and see what is on it so you can make your next move.",
             image: "image/story/c5p7.jpeg",
             alt: "The foreman's laptop."
         }

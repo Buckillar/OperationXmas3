@@ -13,28 +13,28 @@ window.OperationXmas.chapters.push({
         {
             page: 2,
             title: "Clive's latest intel",
-            text: "HQ patch you straight through to the Naughty and Nice List team who have information from Clive again. According to Clive the Penguins were joking about the bosses love of Barry Blotter the Squid with Magical Ink! They used this to inspire the secret section of the station.",
+            text: "HQ patches you straight through to the Naughty and Nice List team who have information from Clive again. According to Clive, the Penguins were joking about the boss's love of Barry Blotter the Squid with Magical Ink! They used this to inspire the secret section of the station.",
             image: "image/story/c4p2.jpeg",
             alt: "Clive's latest intel."
         },
         {
             page: 3,
             title: "Platform 3 and 6/8ths",
-            text: "Ahh of course Barry Blotter rode the Coral Shell Express from platform 3 and 6/8ths. Gift Team 5 rush to platform 3 and look around. Thermal imaging picks up a colder than usual spot between some of the columns and more worn than other brick. Oh this is too easy!",
+            text: "Ah, of course Barry Blotter rode the Coral Shell Express from platform 3 and 6/8ths. Gift Team 5 rush to platform 3 and look around. Thermal imaging picks up a colder-than-usual spot between some of the columns and more worn than the other bricks. Oh, this is too easy!",
             image: "image/story/c4p3.jpeg",
             alt: "Platform 3 and 6/8ths."
         },
         {
             page: 4,
             title: "The secret train",
-            text: "Pressing in the brick opens up a door an underground tunnel, time to go explore. Going down the tunnel seems familiar, its very much like the tunnel in the underground secret base on the Island off of Argentina you explored last year. Oh look another secret train sneak on to! Gift Team 5 sneak onto the train.",
+            text: "Pressing the brick opens a door to an underground tunnel, time to go explore. The tunnel seems familiar; it's very much like the tunnel in the underground secret base on the island off Argentina you explored last year. Oh, look—another secret train. Sneak on to it! Gift Team 5 sneak onto the train.",
             image: "image/story/c4p4.jpeg",
             alt: "The secret train."
         },
         {
             page: 5,
             title: "The robot's test",
-            text: "As you board the empty train a robot penguin security officer approaches you from no where! To remain on this train you much pass my test that all Penguins know. If you don't you will be detained! Please go to the nearest terminal to start the test.",
+            text: "As you board the empty train a robot penguin security officer approaches you from nowhere! To remain on this train you must pass my test that all Penguins know. If you don't, you will be detained! Please go to the nearest terminal to start the test.",
             image: "image/story/c4p5.jpeg",
             alt: "The robot's test."
         }
