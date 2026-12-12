@@ -25,6 +25,7 @@
             let soundEnabled = true;
             let finishTimer = null;
             let checked = puzzle.entries.map(() => null);
+            let puzzleMusic;
 
             function soundUnavailable(error) {
                 console.warn("Word scramble sound is unavailable.", error);
@@ -134,6 +135,7 @@
                                 <h3>Decode the access words</h3>
                                 <p>Unscramble every Christmas word to gain access. Answers are checked when you leave each field. Spaces are optional.</p>
                                 <button class="scramble-sound" type="button" aria-pressed="true">SOUND ON</button>
+                                <button class="puzzle-music" type="button" aria-pressed="false">MUSIC OFF</button>
                                 <form class="scramble-form" novalidate>
                                     <div class="scramble-grid"></div>
                                     <button type="submit">VERIFY ACCESS WORDS</button>
@@ -145,6 +147,7 @@
                     form = container.querySelector(".scramble-form");
                     status = container.querySelector(".scramble-status");
                     soundButton = container.querySelector(".scramble-sound");
+                    puzzleMusic = window.OperationXmas.puzzleMusic.mount(container.querySelector(".puzzle-music"));
                     soundButton.textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
                     soundButton.setAttribute("aria-pressed", String(soundEnabled));
                     checked = puzzle.entries.map(() => null);
@@ -201,6 +204,7 @@
                     }
                 },
                 unmount() {
+                    puzzleMusic?.unmount();
                     window.clearTimeout(finishTimer);
                     finishTimer = null;
                     listeners.abort();

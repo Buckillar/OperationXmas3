@@ -16,6 +16,35 @@ if (snow && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 const startOperation = document.getElementById("start-operation");
 const resumeOperation = document.getElementById("resume-operation");
 const startNewOperation = document.getElementById("start-new-operation");
+const musicChoiceDialog = document.getElementById("music-choice-dialog");
+const musicPreferenceKey = "operation-xmas-3:music-enabled";
+
+if (musicChoiceDialog) {
+    let destination;
+
+    function openMusicChoice(event) {
+        event.preventDefault();
+        destination = event.currentTarget.href;
+        musicChoiceDialog.showModal();
+    }
+
+    startOperation.addEventListener("click", openMusicChoice);
+    startNewOperation.addEventListener("click", openMusicChoice);
+    document.querySelectorAll("[data-music-choice]").forEach((button) => {
+        button.addEventListener("click", () => {
+            try {
+                window.sessionStorage.setItem(musicPreferenceKey, button.dataset.musicChoice);
+            } catch (error) {
+                console.warn("Music preference could not be saved.", error);
+            }
+            musicChoiceDialog.close();
+            window.location.href = destination;
+        });
+    });
+    document.querySelector("[data-music-cancel]").addEventListener("click", () => {
+        musicChoiceDialog.close();
+    });
+}
 
 if (startOperation && resumeOperation && startNewOperation) {
     const missionPath = new URL("mission.html", window.location.href).pathname;
